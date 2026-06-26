@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.stocktool.app" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.1">
+    <name>尾盘选股</name>
+    <description>尾盘滞涨资金套利选股工具 - 完全独立版</description>
+    <author email="contact@stocktool.com" href="https://stocktool.com">StockTool Team</author>
+    
+    <content src="index.html" />
+    
+    <!-- 允许所有网络请求 -->
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    
+    <!-- iOS 配置 -->
+    <preference name="Orientation" value="default" />
+    <preference name="StatusBarOverlaysWebView" value="false" />
+    <preference name="StatusBarBackgroundColor" value="#4A90D9" />
+    <preference name="StatusBarStyle" value="lightcontent" />
+    
+    <!-- Android 配置 -->
+    <preference name="android-minSdkVersion" value="22" />
+    <preference name="android-targetSdkVersion" value="33" />
+    <preference name="AndroidLaunchMode" value="singleTask" />
+    <preference name="AndroidKeepScreenOn" value="false" />
+    
+    <!-- 权限配置 -->
+    <edit-config target="AndroidManifest.xml" mode="merge" file="app/src/main/AndroidManifest.xml">
+        <uses-permission android:name="android.permission.INTERNET" />
+        <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+        <uses-permission android:name="android.permission.WAKE_LOCK" />
+    </edit-config>
+    
+    <!-- 图标配置 -->
+    <platform name="android">
+        <allow-intent href="market:*" />
+        <preference name="android-foreground-preference" value="true" />
+        
+        <!-- 图标 -->
+        <icon src="icons/icon-36.png" density="ldpi" />
+        <icon src="icons/icon-48.png" density="mdpi" />
+        <icon src="icons/icon-72.png" density="hdpi" />
+        <icon src="icons/icon-96.png" density="xhdpi" />
+        <icon src="icons/icon-144.png" density="xxhdpi" />
+        <icon src="icons/icon-192.png" density="xxxhdpi" />
+        
+        <!-- 启动画面 -->
+        <splash src="icons/splash.png" density="land-hdpi" />
+        <splash src="icons/splash.png" density="land-ldpi" />
+        <splash src="icons/splash.png" density="land-mdpi" />
+        <splash src="icons/splash.png" density="land-xhdpi" />
+        <splash src="icons/splash.png" density="port-hdpi" />
+        <splash src="icons/splash.png" density="port-ldpi" />
+        <splash src="icons/splash.png" density="port-mdpi" />
+        <splash src="icons/splash.png" density="port-xhdpi" />
+    </platform>
+    
+    <!-- iOS 配置 -->
+    <platform name="ios">
+        <allow-intent href="itms:*"/>
+        <allow-intent href="itms-apps:*"/>
+        <icon src="icons/icon-72.png" width="72" height="72" />
+        <icon src="icons/icon-512.png" width="512" height="512" />
+    </platform>
+    
+    <!-- 插件列表 -->
+    <plugin name="cordova-plugin-whitelist" spec="~1.3.5" />
+    <plugin name="cordova-plugin-network-information" spec="~3.0.0" />
+    <plugin name="cordova-plugin-advanced-http" spec="~3.1.0" />
+    <plugin name="cordova-plugin-statusbar" spec="~3.0.0" />
+    <plugin name="cordova-plugin-splashscreen" spec="~6.0.0" />
+    
+</widget>

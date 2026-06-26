@@ -1,0 +1,851 @@
+/* ============================================
+   尾盘滞涨资金套利网页工具 - 样式表（浅色主题）
+   金融简约专业风格，自适应手机/电脑
+   ============================================ */
+
+/* ===== CSS 变量 ===== */
+:root {
+    --bg-primary: #f5f6f8;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #eef1f5;
+    --border: #dde1e6;
+    --text-primary: #1a1d23;
+    --text-secondary: #5f6570;
+    --text-muted: #8b9199;
+
+    --green: #16a34a;
+    --green-bg: rgba(22, 163, 74, 0.08);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.08);
+    --red-light: #ef4444;
+    --orange: #d97706;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --cyan: #0891b2;
+    --gold: #b45309;
+
+    --strong-gradient: linear-gradient(135deg, #dc2626, #ea580c);
+    --medium-gradient: linear-gradient(135deg, #ea580c, #ca8a04);
+    --weak-gradient: linear-gradient(135deg, #8b9199, #a8aeb5);
+
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition: 0.2s ease;
+
+    --header-h: 56px;
+    --nav-h: 48px;
+    --footer-h: 48px;
+}
+
+/* ===== 基础重置 ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 14px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+a { color: var(--blue-light); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== 头部导航 ===== */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-shadow: var(--shadow);
+}
+
+.app-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.app-header .logo-icon {
+    font-size: 1.4rem;
+}
+
+.app-header .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+.status-dot.live { background: var(--green); }
+.status-dot.closed { background: var(--text-muted); animation: none; }
+.status-dot.warning { background: var(--orange); }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ===== 底部导航（手机端） ===== */
+.bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    height: var(--nav-h);
+    box-shadow: 0 -1px 3px rgba(0,0,0,0.04);
+}
+
+.bottom-nav .nav-items {
+    display: flex;
+    height: 100%;
+}
+
+.bottom-nav .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    cursor: pointer;
+    transition: color var(--transition);
+    border: none;
+    background: none;
+}
+
+.bottom-nav .nav-item.active {
+    color: var(--cyan);
+}
+
+.bottom-nav .nav-item .nav-icon {
+    font-size: 1.2rem;
+}
+
+/* ===== 桌面端侧边栏 ===== */
+.desktop-nav {
+    display: flex;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 50;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-h);
+    padding: 0 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: var(--shadow);
+}
+
+.desktop-nav .nav-items {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    min-width: max-content;
+}
+
+.desktop-nav .nav-item {
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    border: none;
+    background: none;
+    white-space: nowrap;
+}
+
+.desktop-nav .nav-item:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+}
+
+.desktop-nav .nav-item.active {
+    color: var(--cyan);
+    background: rgba(8, 145, 178, 0.08);
+    font-weight: 600;
+}
+
+.desktop-nav .nav-item .nav-icon {
+    margin-right: 4px;
+}
+
+/* ===== 主内容区域 ===== */
+.main-content {
+    padding: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: calc(var(--footer-h) + 20px);
+}
+
+.page-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 卡片组件 ===== */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ===== 大盘指数看板 ===== */
+.index-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.index-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    transition: border-color var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.index-card:hover {
+    border-color: var(--blue);
+}
+
+.index-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.index-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.index-change {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.index-change.up { color: var(--red); }
+.index-change.down { color: var(--green); }
+.index-change.flat { color: var(--text-muted); }
+
+/* ===== 参数设置面板 ===== */
+.params-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.param-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.param-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.param-input,
+.param-select {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    transition: border-color var(--transition);
+}
+
+.param-input:focus,
+.param-select:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+}
+
+.param-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.param-toggle input[type="checkbox"] {
+    accent-color: var(--cyan);
+    width: 16px;
+    height: 16px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    border: 1px solid transparent;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0891b2, #2563eb);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(8, 145, 178, 0.25);
+}
+
+.btn-secondary {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--border);
+}
+
+.btn-sm {
+    padding: 4px 12px;
+    font-size: 0.75rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-refresh {
+    position: fixed;
+    bottom: 70px;
+    right: 16px;
+    z-index: 50;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cyan);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
+    transition: all var(--transition);
+}
+
+.btn-refresh:hover {
+    transform: scale(1.1);
+}
+
+.btn-refresh.spinning {
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== 选股结果表格 ===== */
+.results-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 900px;
+}
+
+.results-table thead {
+    background: var(--bg-primary);
+    position: sticky;
+    top: 0;
+}
+
+.results-table th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--border);
+}
+
+.results-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.results-table tbody tr {
+    transition: background var(--transition);
+}
+
+.results-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.stock-code {
+    font-family: "Consolas", "Menlo", monospace;
+    font-weight: 600;
+    color: var(--blue-light);
+}
+
+.stock-name {
+    font-weight: 500;
+}
+
+.change-green {
+    color: var(--green);
+}
+
+.change-red {
+    color: var(--red);
+}
+
+.change-flat {
+    color: var(--text-secondary);
+}
+
+.amount-highlight {
+    font-weight: 700;
+    color: var(--orange);
+}
+
+/* ===== 异动标签 ===== */
+.anomaly-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.anomaly-badge.strong {
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+.anomaly-badge.medium {
+    background: rgba(217, 119, 6, 0.08);
+    color: var(--orange);
+    border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.anomaly-badge.weak {
+    background: rgba(139, 145, 153, 0.08);
+    color: var(--text-muted);
+    border: 1px solid rgba(139, 145, 153, 0.25);
+}
+
+/* 卖出建议 */
+.sell-advice {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: var(--radius);
+    background: var(--bg-primary);
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sell-advice:hover {
+    white-space: normal;
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== 排行榜 ===== */
+.ranking-list {
+    list-style: none;
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+}
+
+.ranking-item:hover {
+    background: var(--bg-hover);
+}
+
+.ranking-num {
+    width: 24px;
+    font-weight: 700;
+}
+
+.ranking-num.top { color: var(--red); }
+.ranking-num.top-3 { color: var(--orange); }
+
+.ranking-info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ranking-change {
+    font-weight: 600;
+    min-width: 60px;
+    text-align: right;
+}
+
+/* ===== 个股诊断 ===== */
+.diagnostic-search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.diagnostic-search .param-input {
+    flex: 1;
+}
+
+.diagnostic-result {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    min-height: 200px;
+    white-space: pre-wrap;
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.diagnostic-result .loading {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 40px;
+}
+
+/* ===== 历史复盘 ===== */
+.history-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.history-date-btn {
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: "Consolas", monospace;
+}
+
+.history-date-btn:hover,
+.history-date-btn.active {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(8, 145, 178, 0.08);
+}
+
+/* ===== 风险提示 ===== */
+.risk-warning {
+    background: rgba(220, 38, 38, 0.04);
+    border: 1px solid rgba(220, 38, 38, 0.15);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin: 12px 0;
+}
+
+.risk-warning .risk-icon {
+    color: var(--red-light);
+    margin-right: 6px;
+}
+
+.risk-warning .risk-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* 底部固定风险提示 */
+.footer-risk {
+    position: fixed;
+    bottom: var(--nav-h);
+    left: 0;
+    right: 0;
+    z-index: 90;
+    padding: 6px 16px;
+    background: rgba(245, 246, 248, 0.95);
+    border-top: 1px solid rgba(220, 38, 38, 0.1);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+/* ===== Toast / Alert ===== */
+.toast {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    padding: 10px 24px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+    box-shadow: var(--shadow-lg);
+}
+
+.toast.warning {
+    background: rgba(217, 119, 6, 0.12);
+    border: 1px solid rgba(217, 119, 6, 0.25);
+    color: var(--orange);
+}
+
+.toast.error {
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    color: var(--red);
+}
+
+.toast.success {
+    background: rgba(22, 163, 74, 0.1);
+    border: 1px solid rgba(22, 163, 74, 0.25);
+    color: var(--green);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    opacity: 0.3;
+}
+
+.empty-state .empty-text {
+    font-size: 0.9rem;
+}
+
+/* ===== Loading ===== */
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--border);
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto;
+}
+
+/* ===== 风险弹窗 ===== */
+.risk-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+}
+
+.risk-modal-content {
+    max-width: 420px;
+    width: 90%;
+}
+
+/* ===== 响应式布局 ===== */
+@media (max-width: 768px) {
+    html {
+        font-size: 13px;
+    }
+
+    .app-header {
+        padding: 0 12px;
+    }
+
+    .app-header .logo {
+        font-size: 0.95rem;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .bottom-nav {
+        display: flex;
+    }
+
+    .main-content {
+        padding: 10px;
+        padding-bottom: 120px;
+    }
+
+    .index-board {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .index-card {
+        padding: 10px 12px;
+    }
+
+    .index-price {
+        font-size: 1.1rem;
+    }
+
+    .params-panel {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .results-table {
+        font-size: 0.75rem;
+        min-width: 700px;
+    }
+
+    .results-table th,
+    .results-table td {
+        padding: 6px 8px;
+    }
+
+    .diagnostic-search {
+        flex-direction: column;
+    }
+
+    .sell-advice {
+        max-width: 160px;
+    }
+
+    .footer-risk {
+        bottom: var(--nav-h);
+    }
+
+    .btn-refresh {
+        bottom: 100px;
+        right: 10px;
+    }
+}
+
+@media (min-width: 769px) {
+    .bottom-nav {
+        display: none;
+    }
+
+    .main-content {
+        padding-bottom: 60px;
+    }
+
+    .footer-risk {
+        bottom: 0;
+    }
+}
